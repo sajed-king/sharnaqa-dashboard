@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /* الخط */
+  --font-sans: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+
+  /* الألوان الأساسية */
+  --color-primary: #436353;
+  --color-primary-hover: #365346;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #caeefe;
+  --color-secondary-hover: #b5e4f7;
+  --color-secondary-foreground: #234b5c;
+
+  /* الخلفيات */
+  --color-page: #e5f6fe;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f2faff;
+  --color-table-header: #f2faff;
+
+  /* النصوص والحدود */
+  --color-heading: #253c33;
+  --color-muted: #4e6760;
+  --color-outline: #d5e7ee;
+  --color-focus: #4d7887;
+
+  /* ألوان الهوية المساعدة */
+  --color-mint: #c6ecde;
+  --color-sand: #fbdeb5;
+  --color-peach: #fadad3;
+
+  /* القائمة الجانبية */
+  --color-sidebar: #436353;
+  --color-sidebar-foreground: #ffffff;
+  --color-sidebar-active: #c6ecde;
+  --color-sidebar-active-foreground: #253c33;
+
+  /* الإجراءات الخطرة */
+  --color-danger: #9d4330;
+  --color-danger-hover: #843724;
+  --color-danger-foreground: #ffffff;
+
+  /* حالات النجاح */
+  --color-success-bg: #c6ecde;
+  --color-success-foreground: #255345;
+
+  /* حالات المعلومات */
+  --color-info-bg: #caeefe;
+  --color-info-foreground: #234b5c;
+
+  /* حالات التنبيه */
+  --color-warning-bg: #fbdeb5;
+  --color-warning-foreground: #65400e;
+
+  /* حالات الخطأ */
+  --color-error-bg: #fadad3;
+  --color-error-foreground: #843724;
+
+  /* الحالات المحايدة */
+  --color-neutral-bg: #edf2f3;
+  --color-neutral-foreground: #40535a;
+
+  /* أحجام الخطوط المقترحة للداشبورد */
+  --text-page-title: 1.75rem;
+  --text-page-title--line-height: 2.5rem;
+  --text-page-title--font-weight: 600;
+
+  --text-section-title: 1.125rem;
+  --text-section-title--line-height: 1.75rem;
+  --text-section-title--font-weight: 600;
+
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.375rem;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.125rem;
+
+  /* زوايا المكوّنات */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-page);
+    color: var(--color-heading);
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-mint);
+    color: var(--color-heading);
+  }
+}
+
+.sidebar-navigation {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-sidebar-active) 45%, transparent) transparent;
+}
